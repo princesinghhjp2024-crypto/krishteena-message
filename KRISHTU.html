@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Krishteena...</title>
+    <style>
+        /* --- General Styling --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            transition: all 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 {
+            color: #d63031;
+            font-family: 'Pacifico', cursive;
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        /* --- Step 1: Game Styling --- */
+        #game-area {
+            position: relative;
+            height: 250px;
+            background: #fff9f9;
+            border: 2px dashed #ffb8b8;
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .target {
+            font-size: 45px;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: top 0.4s ease, left 0.4s ease;
+            user-select: none;
+        }
+
+        .target:active {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        /* --- Step 2: QR Code Styling --- */
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            border: 5px solid #ff7675;
+            border-radius: 15px;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.2);
+        }
+
+        .btn {
+            background: #ff7675;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d63031;
+            transform: translateY(-2px);
+        }
+
+        /* --- Step 3: Final Message Styling --- */
+        .message-box {
+            border: 1px solid #ffeaa7;
+            padding: 30px;
+            border-radius: 15px;
+            background: #fffdf5;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        #final-message {
+            color: #2d3436;
+            font-size: 16px;
+            line-height: 1.8;
+            font-weight: 300;
+            margin: 0;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: right;
+            color: #d63031;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STEP 1: The Catch Game -->
+    <div id="step1" class="container">
+        <h1>A little challenge... 🎮</h1>
+        <p>Catch the moving heart 3 times to unlock a message meant just for you.</p>
+        <div id="game-area">
+            <div id="heart" class="target">❤️</div>
+        </div>
+        <p><strong>Score: <span id="score">0</span> / 3</strong></p>
+    </div>
+
+    <!-- STEP 2: The QR Code -->
+    <div id="step2" class="container hidden">
+        <h1>You got it.</h1>
+        <p>Scan this code to reveal the message...</p>
+        
+        <!-- The QR Code Image -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Please+read+the+message+on+the+screen." alt="QR Code" class="qr-code">
+        <br>
+        
+        <button class="btn" onclick="showMessage()">I'm on my phone, tap to open</button>
+    </div>
+
+    <!-- STEP 3: The Decorated Message -->
+    <div id="step3" class="container hidden">
+        <h1>Dear Krishteena,</h1>
+        <div class="message-box">
+            <p id="final-message">
+                I know I've hurt you, and I know I can't undo the pain I've caused. I don't expect everything to be fixed with just a message, but I needed to tell you how I truly feel.
+                <br><br>
+                Losing you made me realize how much you mean to me. You were a huge part of my life, and every day without you feels incomplete. I miss your presence, your smile, your voice, and all the little moments we shared.
+                <br><br>
+                I'm not asking you to forget what happened. I only ask for a chance to show you that I've learned from my mistakes and that I'm willing to do better. If you ever decide to give me another chance, I promise to value your trust and your heart the way I should have from the beginning.
+                <br><br>
+                No matter what you decide, I will always be grateful for the memories we made together.
+                <br><br>
+                Take care of yourself, Krishteena. ❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- Game Logic ---
+        let score = 0;
+        const heart = document.getElementById('heart');
+        const gameArea = document.getElementById('game-area');
+
+        // Function to move the heart to a random spot
+        function moveHeart() {
+            const maxX = gameArea.clientWidth - 60;
+            const maxY = gameArea.clientHeight - 60;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            heart.style.left = `${randomX + 30}px`;
+            heart.style.top = `${randomY + 30}px`;
+        }
+
+        // Make the heart move every 900 milliseconds
+        let moveInterval = setInterval(moveHeart, 900);
+
+        // When the heart is clicked
+        heart.addEventListener('mousedown', () => {
+            score++;
+            document.getElementById('score').innerText = score;
+            
+            if (score >= 3) {
+                clearInterval(moveInterval);
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                moveHeart();
+            }
+        });
+
+        // Add touch support for mobile screens
+        heart.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            score++;
+            document.getElementById('score').innerText = score;
+            
+            if (score >= 3) {
+                clearInterval(moveInterval);
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                moveHeart();
+            }
+        });
+
+        // --- Transition Logic ---
+        function showMessage() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
